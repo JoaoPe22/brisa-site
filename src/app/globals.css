@@ -1,26 +1,279 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-newsreader), ui-serif, Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Tons de cinza para favicons e perfis nos desenhos. */
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+
+  --animate-exhale: exhale 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-doze: doze 12s ease-in-out infinite both;
+  --animate-wake: wake 12s ease-in-out infinite both;
+  --animate-memory: memory 12s ease-in-out infinite both;
+  --animate-ad: ad 6s ease-in-out infinite both;
+  --animate-quick: quick 8s ease-in-out infinite both;
+  --animate-profile: profile 9s steps(1, end) infinite both;
+  --animate-profile-key: profile-key 9s steps(1, end) infinite both;
+  --animate-nudge: nudge-down 0.8s ease-in-out infinite;
+  --animate-drag: drag 12s ease-in-out infinite both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Paleta tirada do ícone: teal no alto, azul-petróleo embaixo.
+  Segue o Radix Colors: teal com o cinza da mesma família (sage) e texto no tom
+  mais escuro do teal, que é mais macio que preto. O âmbar é o toque quente, usado pouco.
+*/
+:root {
+  --background: #f7f9f8;          /* sage 2 */
+  --foreground: #0d3d38;          /* teal 12 */
+  --card: #ffffff;
+  --card-foreground: #0d3d38;
+  --popover: #ffffff;
+  --popover-foreground: #0d3d38;
+  --primary: #1a5c72;             /* base do ícone */
+  --primary-foreground: #ffffff;
+  --secondary: #e0f8f3;           /* teal 3 */
+  --secondary-foreground: #0d3d38;
+  --muted: #eef1f0;               /* sage 3 */
+  --muted-foreground: #4e6763;
+  --accent: #e0f8f3;
+  --accent-foreground: #0d3d38;
+  --destructive: #c2410c;
+  --border: #d7dad9;              /* sage 6 */
+  --input: #d7dad9;
+  --ring: #12a594;                /* teal 9 */
+  --radius: 0.875rem;
+  --sidebar: #f3fbf9;             /* teal 2 */
+  --sidebar-foreground: #0d3d38;
+  --sidebar-primary: #1a5c72;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0f8f3;
+  --sidebar-accent-foreground: #0d3d38;
+  --sidebar-border: #d7dad9;
+  --sidebar-ring: #12a594;
+
+  --brand-top: #2ba89c;           /* topo do ícone */
+  --brand-bottom: #1a5c72;        /* base do ícone */
+  --warm: #ab6400;                /* âmbar 11: ícones e detalhes */
+  --warm-soft: #fff7c2;           /* âmbar 3: fundos */
+
+  /* Cores de perfil nos desenhos */
+  --tone-1: #b8eae0;              /* teal 5 */
+  --tone-2: #ffee9c;              /* âmbar 4 */
+  --tone-3: #c4def0;              /* azul do ícone, claro */
+  --tone-4: #e6e9e8;              /* sage 4 */
+}
+
+/* Bloco de download: o petróleo do ícone como fundo. */
+.dark {
+  --background: #0f3440;
+  --foreground: #f3fbf9;
+  --card: #164452;
+  --card-foreground: #f3fbf9;
+  --popover: #164452;
+  --popover-foreground: #f3fbf9;
+  --primary: #b8eae0;
+  --primary-foreground: #0d3d38;
+  --secondary: #1c5261;
+  --secondary-foreground: #f3fbf9;
+  --muted: #1c5261;
+  --muted-foreground: #a9cdc8;
+  --accent: #1c5261;
+  --accent-foreground: #f3fbf9;
+  --border: #ffffff1f;
+  --input: #ffffff26;
+  --ring: #53b9ab;
+}
+
+/* Fundos dos cards: manhã com brisa (mint e luz âmbar) e o próprio gradiente do ícone. */
+@utility fog-light {
+  background:
+    radial-gradient(55% 70% at 10% 0%, #fff7c2 0%, transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, #a1ded2 0%, transparent 70%),
+    linear-gradient(160deg, #f3fbf9, #ccf3ea);
+}
+
+@utility fog-dark {
+  background:
+    radial-gradient(60% 60% at 90% 0%, #5fc9b9 0%, transparent 65%),
+    linear-gradient(165deg, var(--brand-top), var(--brand-bottom));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* O título "solta o ar": começa pesado e termina leve. Só uma vez, ao abrir. */
+@keyframes exhale {
+  from { font-weight: 800; letter-spacing: -0.05em; }
+  to { font-weight: 400; letter-spacing: -0.03em; }
+}
+
+/* Aba acordada -> dormindo -> acordada. */
+@keyframes doze {
+  0%, 12% { opacity: 1; }
+  20%, 82% { opacity: 0.38; }
+  90%, 100% { opacity: 1; }
+}
+
+/* O selo "dormindo" aparece enquanto a aba dorme. */
+@keyframes wake {
+  0%, 12% { opacity: 0; transform: translateX(4px); }
+  20%, 82% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: translateX(4px); }
+}
+
+@keyframes memory {
+  0%, 8% { transform: scaleX(1); }
+  45%, 82% { transform: scaleX(0.34); }
+  95%, 100% { transform: scaleX(1); }
+}
+
+@keyframes ad {
+  0%, 25% { opacity: 1; transform: none; }
+  40%, 85% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Janela rápida: surge do link, fica, e vira aba com ⌘O. */
+@keyframes quick {
+  0%, 10% { opacity: 0; transform: translate(-30%, 30%) scale(0.4); }
+  22%, 60% { opacity: 1; transform: none; }
+  75%, 100% { opacity: 0; transform: translate(-120%, -20%) scale(0.2); }
+}
+
+@keyframes profile {
+  0% { background-color: var(--tone-1); }
+  33.33% { background-color: var(--tone-3); }
+  66.66% { background-color: var(--tone-2); }
+}
+
+@keyframes profile-key {
+  0% { opacity: 1; }
+  33.33% { opacity: 0.35; }
+}
+
+/*
+  Entrada ao rolar: o ScrollReveal marca data-shown quando o bloco aparece.
+  Sem JavaScript (scripting: none) ou com "reduzir movimento", tudo aparece direto.
+*/
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+/* Onde o navegador suporta, a janela do topo cresce enquanto você rola, e o cabeçalho ganha sombra. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-on-scroll {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .lift-on-scroll {
+      animation: lift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 160px;
+    }
+  }
+}
+
+@keyframes rise {
+  from { transform: scale(0.92); }
+  to { transform: none; }
+}
+
+@keyframes lift {
+  to { box-shadow: 0 10px 30px -18px rgb(13 61 56 / 0.35); }
+}
+
+/* Dividir tela: a aba sobe até a outra e some quando o par se forma (junto com "wake"). */
+@keyframes drag {
+  0%, 3% { transform: none; opacity: 1; }
+  15% { transform: translate(8px, -80px) rotate(-1.5deg); opacity: 1; }
+  19%, 88% { transform: translate(8px, -80px); opacity: 0; }
+  92% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Seta do download descendo, ao passar o mouse. */
+@keyframes nudge-down {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(3px); }
+}
+
+/* Animação fora da tela não gasta nada: o PlayWhenVisible marca e pausamos. */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
