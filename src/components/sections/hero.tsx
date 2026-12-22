@@ -1,4 +1,3 @@
-import { site } from "@/lib/site"
 import { Badge } from "@/components/ui/badge"
 import { PlayWhenVisible } from "@/components/play-when-visible"
 import { HeroMock } from "@/components/mock/hero-mock"
@@ -8,7 +7,7 @@ export function Hero() {
   return (
     <section id="topo" className="pb-12 pt-16 sm:pt-24">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 text-center">
-        <Badge variant="secondary" className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both">Versão {site.version}, grátis e de código aberto</Badge>
+        <Badge variant="secondary" className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both">Para Mac e Windows, grátis e de código aberto</Badge>
         <h1 className="mt-6 animate-exhale font-heading text-[clamp(3.5rem,11vw,8.5rem)] font-normal leading-[0.9] tracking-[-0.03em]">
           Leve como o nome.
         </h1>
@@ -17,7 +16,7 @@ export function Hero() {
           de fora e sobra memória para o resto do seu trabalho.
         </p>
         <DownloadButtons className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both delay-300 mt-10 justify-center" />
-        <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both delay-500 mt-4 text-sm text-muted-foreground">macOS 14 ou mais novo, Intel e Apple Silicon.</p>
+        <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both delay-500 mt-4 text-sm text-muted-foreground">macOS 14 ou mais novo, Intel e Apple Silicon. Windows 10 ou 11, de 64 bits.</p>
       </div>
 
       <div className="rise-on-scroll mx-auto mt-16 max-w-6xl origin-top px-5 sm:mt-20">

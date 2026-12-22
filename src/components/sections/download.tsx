@@ -1,17 +1,19 @@
 import { Laptop, Monitor } from "lucide-react"
 import { cn, reveal } from "@/lib/utils"
+import { getDownload } from "@/lib/downloads"
 import { site } from "@/lib/site"
 import { DownloadButton } from "@/components/download-button"
 import { ExternalLink } from "@/components/external-link"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
-export function DownloadButtons({ className }: { className?: string }) {
+export async function DownloadButtons({ className }: { className?: string }) {
+  const [mac, windows] = await Promise.all([getDownload("mac"), getDownload("windows")])
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
-      <DownloadButton href={site.downloads.mac.href} className="h-12 px-5 text-base">
+      <DownloadButton href={mac.href} className="h-12 px-5 text-base">
         Baixar para Mac
       </DownloadButton>
-      <DownloadButton href={site.downloads.windows.href} variant="outline" className="h-12 px-5 text-base">
+      <DownloadButton href={windows.href} variant="outline" className="h-12 px-5 text-base">
         Baixar para Windows
       </DownloadButton>
     </div>
@@ -25,19 +27,20 @@ const platforms = [
     requirement: "macOS 14 ou mais novo, Intel e Apple Silicon",
     how: "Abra o arquivo e arraste o Brisa para Aplicativos. As próximas versões chegam sozinhas, com um clique para instalar.",
     label: "Baixar para Mac",
-    ...site.downloads.mac,
+    platform: "mac",
   },
   {
     icon: Monitor,
     title: "Windows",
-    requirement: "Instalador para Windows",
-    how: "Abra o instalador e siga os passos. O Brisa aparece no menu Iniciar.",
+    requirement: "Windows 10 ou 11, de 64 bits",
+    how: "Abra o instalador e siga os passos. Se o Windows disser que não o reconhece, clique em Mais informações e em Executar assim mesmo. O Brisa aparece no menu Iniciar.",
     label: "Baixar para Windows",
-    ...site.downloads.windows,
+    platform: "windows",
   },
-]
+] as const
 
-export function DownloadSection() {
+export async function DownloadSection() {
+  const items = await Promise.all(platforms.map(async (p) => ({ ...p, ...(await getDownload(p.platform)) })))
   return (
     <section id="baixar" className="dark scroll-mt-16 bg-background py-24 text-foreground sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
@@ -47,7 +50,7 @@ export function DownloadSection() {
         </p>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {platforms.map(({ icon: Icon, ...p }, i) => (
+          {items.map(({ icon: Icon, ...p }, i) => (
             <Card key={p.title} {...reveal(150 + i * 150)} className="rounded-[2rem] [--card-spacing:--spacing(8)]">
               <CardHeader>
                 <Icon className="mb-3 size-7" />
@@ -60,7 +63,7 @@ export function DownloadSection() {
                   {p.label}
                 </DownloadButton>
                 <span className="text-sm text-muted-foreground">
-                  {p.file}, versão {site.version}
+                  {p.file}, versão {p.version}
                 </span>
               </CardFooter>
             </Card>
